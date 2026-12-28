@@ -15,6 +15,10 @@ Segundo corte (28-12-2026): las ofertas se guardan en SQLite
 ejemplo viven en `data/sample_genres.json`, separados de la respuesta de
 IsThereAnyDeal porque su API no los trae en las ofertas.
 
+La CI de GitHub Actions (`.github/workflows/ci.yml`) ejecuta las pruebas y
+la demo con Python 3.12 y 3.13 en cada push a `main` y en cada pull
+request hacia `main`.
+
 IsThereAnyDeal ha pausado el registro de nuevas apps y espera reabrirlo en el
 primer trimestre de 2027, así que todavía no hay clave real ni llamadas a la
 API. Cuando se pueda registrar la app, la clave irá en la variable de entorno
