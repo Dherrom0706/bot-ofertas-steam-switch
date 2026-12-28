@@ -1,0 +1,159 @@
+{
+    "hasMore": false,
+    "list": [
+        {
+            "assets": {},
+            "deal": {
+                "cut": 33,
+                "drm": [
+                    {
+                        "id": 61,
+                        "name": "Steam"
+                    }
+                ],
+                "expiry": null,
+                "flag": null,
+                "historyLow": {
+                    "amount": 17.49,
+                    "amountInt": 1749,
+                    "currency": "EUR"
+                },
+                "platforms": [
+                    {
+                        "id": 1,
+                        "name": "Windows"
+                    }
+                ],
+                "price": {
+                    "amount": 19.99,
+                    "amountInt": 1999,
+                    "currency": "EUR"
+                },
+                "regular": {
+                    "amount": 29.99,
+                    "amountInt": 2999,
+                    "currency": "EUR"
+                },
+                "shop": {
+                    "id": 61,
+                    "name": "Steam"
+                },
+                "storeLow": {
+                    "amount": 17.49,
+                    "amountInt": 1749,
+                    "currency": "EUR"
+                },
+                "timestamp": "2026-12-28T12:00:00+01:00",
+                "voucher": null
+            },
+            "id": "sample-hades-ii",
+            "mature": false,
+            "slug": "hades-ii",
+            "title": "Hades II",
+            "type": "game"
+        },
+        {
+            "assets": {},
+            "deal": {
+                "cut": 50,
+                "drm": [
+                    {
+                        "id": 61,
+                        "name": "Steam"
+                    }
+                ],
+                "expiry": null,
+                "flag": null,
+                "historyLow": {
+                    "amount": 8.99,
+                    "amountInt": 899,
+                    "currency": "EUR"
+                },
+                "platforms": [
+                    {
+                        "id": 1,
+                        "name": "Windows"
+                    }
+                ],
+                "price": {
+                    "amount": 9.99,
+                    "amountInt": 999,
+                    "currency": "EUR"
+                },
+                "regular": {
+                    "amount": 19.99,
+                    "amountInt": 1999,
+                    "currency": "EUR"
+                },
+                "shop": {
+                    "id": 61,
+                    "name": "Steam"
+                },
+                "storeLow": {
+                    "amount": 8.99,
+                    "amountInt": 899,
+                    "currency": "EUR"
+                },
+                "timestamp": "2026-12-28T12:00:00+01:00",
+                "voucher": null
+            },
+            "id": "sample-dave-the-diver",
+            "mature": false,
+            "slug": "dave-the-diver",
+            "title": "Dave the Diver",
+            "type": "game"
+        },
+        {
+            "assets": {},
+            "deal": {
+                "cut": 70,
+                "drm": [
+                    {
+                        "id": 61,
+                        "name": "Steam"
+                    }
+                ],
+                "expiry": null,
+                "flag": null,
+                "historyLow": {
+                    "amount": 8.99,
+                    "amountInt": 899,
+                    "currency": "EUR"
+                },
+                "platforms": [
+                    {
+                        "id": 1,
+                        "name": "Windows"
+                    }
+                ],
+                "price": {
+                    "amount": 8.99,
+                    "amountInt": 899,
+                    "currency": "EUR"
+                },
+                "regular": {
+                    "amount": 29.99,
+                    "amountInt": 2999,
+                    "currency": "EUR"
+                },
+                "shop": {
+                    "id": 61,
+                    "name": "Steam"
+                },
+                "storeLow": {
+                    "amount": 8.99,
+                    "amountInt": 899,
+                    "currency": "EUR"
+                },
+                "timestamp": "2026-12-28T12:00:00+01:00",
+                "voucher": null
+            },
+            "id": "sample-deep-rock-galactic",
+            "mature": false,
+            "slug": "deep-rock-galactic",
+            "title": "Deep Rock Galactic",
+            "type": "game"
+        }
+    ],
+    "nextOffset": 3
+}
