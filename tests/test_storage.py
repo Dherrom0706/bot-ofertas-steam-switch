@@ -38,11 +38,11 @@ class StorageTest(unittest.TestCase):
 
         stored = list_deals(self.conn)
 
-        self.assertEqual(len(stored), 3)
+        self.assertEqual(len(stored), 8)
         by_title = {item.deal.title: item for item in stored}
-        self.assertEqual(by_title["Hades II"].genres, ("roguelike",))
+        self.assertEqual(by_title["Hades II"].genres, ("action", "roguelike"))
         self.assertEqual(by_title["Hades II"].deal.price_amount, 19.99)
-        self.assertEqual(by_title["Dave the Diver"].genres, ("cozy",))
+        self.assertEqual(by_title["Dave the Diver"].genres, ("cozy", "simulation"))
 
     def test_saving_again_updates_instead_of_duplicating(self) -> None:
         save_deals(self.conn, self.deals, self.genres)
@@ -51,7 +51,7 @@ class StorageTest(unittest.TestCase):
 
         stored = list_deals(self.conn)
 
-        self.assertEqual(len(stored), 3)
+        self.assertEqual(len(stored), 8)
         hades = next(item for item in stored if item.deal.title == "Hades II")
         self.assertEqual(hades.deal.price_amount, 14.99)
         self.assertEqual(hades.deal.cut_percent, 50)
@@ -62,8 +62,8 @@ class StorageTest(unittest.TestCase):
         cozy = list_deals(self.conn, genres={"cozy"})
         preferred = list_deals(self.conn, genres=set(PREFERRED_GENRES))
 
-        self.assertEqual([item.deal.title for item in cozy], ["Dave the Diver"])
-        self.assertEqual(len(preferred), 3)
+        self.assertEqual([item.deal.title for item in cozy], ["Dave the Diver", "Stardew Valley"])
+        self.assertEqual(len(preferred), 7)
 
     def test_normalizes_genre_names(self) -> None:
         self.assertEqual(normalize_genre(" Extraction Shooter "), "extraction-shooter")

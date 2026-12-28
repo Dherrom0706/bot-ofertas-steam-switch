@@ -153,7 +153,262 @@
             "slug": "deep-rock-galactic",
             "title": "Deep Rock Galactic",
             "type": "game"
+        },
+        {
+            "assets": {},
+            "deal": {
+                "cut": 36,
+                "drm": [
+                    {
+                        "id": 61,
+                        "name": "Steam"
+                    }
+                ],
+                "expiry": null,
+                "flag": null,
+                "historyLow": {
+                    "amount": 7.49,
+                    "amountInt": 749,
+                    "currency": "EUR"
+                },
+                "platforms": [
+                    {
+                        "id": 1,
+                        "name": "Windows"
+                    }
+                ],
+                "price": {
+                    "amount": 8.99,
+                    "amountInt": 899,
+                    "currency": "EUR"
+                },
+                "regular": {
+                    "amount": 13.99,
+                    "amountInt": 1399,
+                    "currency": "EUR"
+                },
+                "shop": {
+                    "id": 61,
+                    "name": "Steam"
+                },
+                "storeLow": {
+                    "amount": 7.49,
+                    "amountInt": 749,
+                    "currency": "EUR"
+                },
+                "timestamp": "2026-12-28T12:00:00+01:00",
+                "voucher": null
+            },
+            "id": "sample-balatro",
+            "mature": false,
+            "slug": "balatro",
+            "title": "Balatro",
+            "type": "game"
+        },
+        {
+            "assets": {},
+            "deal": {
+                "cut": 60,
+                "drm": [
+                    {
+                        "id": 61,
+                        "name": "Steam"
+                    }
+                ],
+                "expiry": null,
+                "flag": null,
+                "historyLow": {
+                    "amount": 6.24,
+                    "amountInt": 624,
+                    "currency": "EUR"
+                },
+                "platforms": [
+                    {
+                        "id": 1,
+                        "name": "Windows"
+                    }
+                ],
+                "price": {
+                    "amount": 9.99,
+                    "amountInt": 999,
+                    "currency": "EUR"
+                },
+                "regular": {
+                    "amount": 24.99,
+                    "amountInt": 2499,
+                    "currency": "EUR"
+                },
+                "shop": {
+                    "id": 61,
+                    "name": "Steam"
+                },
+                "storeLow": {
+                    "amount": 6.24,
+                    "amountInt": 624,
+                    "currency": "EUR"
+                },
+                "timestamp": "2026-12-28T12:00:00+01:00",
+                "voucher": null
+            },
+            "id": "sample-risk-of-rain-2",
+            "mature": false,
+            "slug": "risk-of-rain-2",
+            "title": "Risk of Rain 2",
+            "type": "game"
+        },
+        {
+            "assets": {},
+            "deal": {
+                "cut": 36,
+                "drm": [
+                    {
+                        "id": 61,
+                        "name": "Steam"
+                    }
+                ],
+                "expiry": null,
+                "flag": null,
+                "historyLow": {
+                    "amount": 8.39,
+                    "amountInt": 839,
+                    "currency": "EUR"
+                },
+                "platforms": [
+                    {
+                        "id": 1,
+                        "name": "Windows"
+                    }
+                ],
+                "price": {
+                    "amount": 8.99,
+                    "amountInt": 899,
+                    "currency": "EUR"
+                },
+                "regular": {
+                    "amount": 13.99,
+                    "amountInt": 1399,
+                    "currency": "EUR"
+                },
+                "shop": {
+                    "id": 61,
+                    "name": "Steam"
+                },
+                "storeLow": {
+                    "amount": 8.39,
+                    "amountInt": 839,
+                    "currency": "EUR"
+                },
+                "timestamp": "2026-12-28T12:00:00+01:00",
+                "voucher": null
+            },
+            "id": "sample-stardew-valley",
+            "mature": false,
+            "slug": "stardew-valley",
+            "title": "Stardew Valley",
+            "type": "game"
+        },
+        {
+            "assets": {},
+            "deal": {
+                "cut": 75,
+                "drm": [
+                    {
+                        "id": 61,
+                        "name": "Steam"
+                    }
+                ],
+                "expiry": null,
+                "flag": null,
+                "historyLow": {
+                    "amount": 5.99,
+                    "amountInt": 599,
+                    "currency": "EUR"
+                },
+                "platforms": [
+                    {
+                        "id": 1,
+                        "name": "Windows"
+                    }
+                ],
+                "price": {
+                    "amount": 7.49,
+                    "amountInt": 749,
+                    "currency": "EUR"
+                },
+                "regular": {
+                    "amount": 29.99,
+                    "amountInt": 2999,
+                    "currency": "EUR"
+                },
+                "shop": {
+                    "id": 61,
+                    "name": "Steam"
+                },
+                "storeLow": {
+                    "amount": 5.99,
+                    "amountInt": 599,
+                    "currency": "EUR"
+                },
+                "timestamp": "2026-12-28T12:00:00+01:00",
+                "voucher": null
+            },
+            "id": "sample-frostpunk",
+            "mature": false,
+            "slug": "frostpunk",
+            "title": "Frostpunk",
+            "type": "game"
+        },
+        {
+            "assets": {},
+            "deal": {
+                "cut": 60,
+                "drm": [
+                    {
+                        "id": 61,
+                        "name": "Steam"
+                    }
+                ],
+                "expiry": null,
+                "flag": null,
+                "historyLow": {
+                    "amount": 24.99,
+                    "amountInt": 2499,
+                    "currency": "EUR"
+                },
+                "platforms": [
+                    {
+                        "id": 1,
+                        "name": "Windows"
+                    }
+                ],
+                "price": {
+                    "amount": 27.99,
+                    "amountInt": 2799,
+                    "currency": "EUR"
+                },
+                "regular": {
+                    "amount": 69.99,
+                    "amountInt": 6999,
+                    "currency": "EUR"
+                },
+                "shop": {
+                    "id": 61,
+                    "name": "Steam"
+                },
+                "storeLow": {
+                    "amount": 24.99,
+                    "amountInt": 2499,
+                    "currency": "EUR"
+                },
+                "timestamp": "2026-12-28T12:00:00+01:00",
+                "voucher": null
+            },
+            "id": "sample-fc-26",
+            "mature": false,
+            "slug": "fc-26",
+            "title": "FC 26",
+            "type": "game"
         }
     ],
-    "nextOffset": 3
+    "nextOffset": 8
 }
