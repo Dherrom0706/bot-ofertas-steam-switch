@@ -10,6 +10,11 @@ wishlist.
 Primer corte (28-12-2026): parser de ofertas con el esquema de
 IsThereAnyDeal y datos de ejemplo en euros.
 
+Segundo corte (28-12-2026): las ofertas se guardan en SQLite
+(`data/deals.db`, fuera de Git) y se filtran por géneros. Los géneros de
+ejemplo viven en `data/sample_genres.json`, separados de la respuesta de
+IsThereAnyDeal porque su API no los trae en las ofertas.
+
 IsThereAnyDeal ha pausado el registro de nuevas apps y espera reabrirlo en el
 primer trimestre de 2027, así que todavía no hay clave real ni llamadas a la
 API. Cuando se pueda registrar la app, la clave irá en la variable de entorno
@@ -32,5 +37,6 @@ python -m unittest discover -s tests -v
 
 ## Siguiente paso
 
-Guardar las ofertas en SQLite y filtrarlas por géneros antes de construir el
-digest. Docker y la tarea diaria de Windows vendrán en cortes posteriores.
+Scoring TF-IDF explicable por géneros y reglas de aviso para construir el
+digest de máximo 5 ofertas. Docker y la tarea diaria de Windows vendrán en
+cortes posteriores.
