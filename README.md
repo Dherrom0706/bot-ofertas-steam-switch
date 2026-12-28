@@ -19,6 +19,11 @@ La CI de GitHub Actions (`.github/workflows/ci.yml`) ejecuta las pruebas y
 la demo con Python 3.12 y 3.13 en cada push a `main` y en cada pull
 request hacia `main`.
 
+Tercer corte (28-12-2026): scoring TF-IDF explicable por géneros
+(`src/deals_bot/scoring.py`, sin librerías) mezclado con el descuento y la
+cercanía al mínimo histórico. El digest se queda con máximo 5 ofertas con
+encaje de géneros y descuento mínimo del 30 %, cada una con su explicación.
+
 IsThereAnyDeal ha pausado el registro de nuevas apps y espera reabrirlo en el
 primer trimestre de 2027, así que todavía no hay clave real ni llamadas a la
 API. Cuando se pueda registrar la app, la clave irá en la variable de entorno
@@ -41,6 +46,5 @@ python -m unittest discover -s tests -v
 
 ## Siguiente paso
 
-Scoring TF-IDF explicable por géneros y reglas de aviso para construir el
-digest de máximo 5 ofertas. Docker y la tarea diaria de Windows vendrán en
-cortes posteriores.
+Excluir los juegos ya poseídos y preparar la tarea diaria de Windows.
+Docker vendrá en un corte posterior, otro día.

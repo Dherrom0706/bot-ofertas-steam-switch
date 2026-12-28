@@ -1,11 +1,34 @@
 {
+    "balatro": [
+        "roguelike",
+        "deckbuilder"
+    ],
     "dave-the-diver": [
-        "cozy"
+        "cozy",
+        "simulation"
     ],
     "deep-rock-galactic": [
-        "shooter"
+        "shooter",
+        "co-op"
+    ],
+    "fc-26": [
+        "sports",
+        "simulation"
+    ],
+    "frostpunk": [
+        "survival",
+        "strategy"
     ],
     "hades-ii": [
-        "roguelike"
+        "roguelike",
+        "action"
+    ],
+    "risk-of-rain-2": [
+        "roguelite",
+        "shooter"
+    ],
+    "stardew-valley": [
+        "cozy",
+        "simulation"
     ]
 }

@@ -17,7 +17,7 @@ class ParseDealsTest(unittest.TestCase):
         self.deals = parse_deals(payload)
 
     def test_parses_sample_deals_in_euros(self) -> None:
-        self.assertEqual(len(self.deals), 3)
+        self.assertEqual(len(self.deals), 8)
         self.assertEqual(self.deals[0].title, "Hades II")
         self.assertEqual(self.deals[0].shop_name, "Steam")
         self.assertEqual(self.deals[0].price_amount, 19.99)

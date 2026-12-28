@@ -1,4 +1,4 @@
-"""Demo con datos de ejemplo: guardar en SQLite y filtrar por géneros."""
+"""Demo con datos de ejemplo: guardar, puntuar y construir el digest."""
 
 import json
 import sys
@@ -7,7 +7,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT / "src"))
 
-from deals_bot import format_deal, parse_deals  # noqa: E402
+from deals_bot import parse_deals  # noqa: E402
+from deals_bot.scoring import format_scored, score_deals  # noqa: E402
 from deals_bot.storage import (  # noqa: E402
     PREFERRED_GENRES,
     connect,
@@ -30,15 +31,16 @@ def main() -> None:
     try:
         init_db(conn)
         save_deals(conn, deals, genres_by_slug)
-        stored = list_deals(conn, genres=set(PREFERRED_GENRES))
+        stored = list_deals(conn)
     finally:
         conn.close()
 
-    print("Datos de ejemplo (no son precios reales), guardados en SQLite")
-    print("y filtrados por tus géneros:")
-    for item in stored:
-        genres = ", ".join(item.genres) if item.genres else "sin género"
-        print(f"- {format_deal(item.deal)} [{genres}]")
+    digest = score_deals(stored, PREFERRED_GENRES)
+
+    print("Datos de ejemplo (no son precios reales).")
+    print(f"Digest de hoy: {len(digest)} ofertas de {len(stored)} revisadas")
+    for position, entry in enumerate(digest, start=1):
+        print(f"{position}. {format_scored(entry)}")
 
 
 if __name__ == "__main__":
