@@ -24,6 +24,13 @@ Tercer corte (28-12-2026): scoring TF-IDF explicable por géneros
 cercanía al mínimo histórico. El digest se queda con máximo 5 ofertas con
 encaje de géneros y descuento mínimo del 30 %, cada una con su explicación.
 
+Cuarto corte (28-12-2026): los juegos ya poseídos se excluyen antes de
+puntuar (`src/deals_bot/library.py`). La lista real irá en
+`data/owned_games.json`, fuera de Git por ser un dato personal; en el repo
+solo va la de ejemplo, `data/sample_owned.json`. Si existe la lista real,
+manda ella; la conexión automática con la biblioteca de Steam vendrá en un
+corte posterior usando `STEAM_API_KEY` y `STEAM_ID64` del entorno local.
+
 IsThereAnyDeal ha pausado el registro de nuevas apps y espera reabrirlo en el
 primer trimestre de 2027, así que todavía no hay clave real ni llamadas a la
 API. Cuando se pueda registrar la app, la clave irá en la variable de entorno
@@ -46,5 +53,5 @@ python -m unittest discover -s tests -v
 
 ## Siguiente paso
 
-Excluir los juegos ya poseídos y preparar la tarea diaria de Windows.
-Docker vendrá en un corte posterior, otro día.
+Preparar la tarea diaria de Windows. Docker vendrá en un corte posterior,
+otro día.

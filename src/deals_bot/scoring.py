@@ -17,6 +17,7 @@ from collections import Counter
 from dataclasses import dataclass
 
 from .itad import format_deal
+from .library import filter_owned
 from .storage import StoredDeal, normalize_genre
 
 GENRE_WEIGHT = 0.65
@@ -86,8 +87,15 @@ def score_deals(
     preferred_genres: set[str] | frozenset[str],
     min_cut_percent: int = MIN_CUT_PERCENT,
     limit: int = DIGEST_LIMIT,
+    owned: set[str] | None = None,
 ) -> list[ScoredDeal]:
-    """Puntúa, filtra por las reglas del digest y devuelve las mejores."""
+    """Puntúa, filtra por las reglas del digest y devuelve las mejores.
+
+    Los juegos ya poseídos se excluyen antes de puntuar: no ocupan hueco
+    en el digest ni influyen en la rareza de géneros del TF-IDF.
+    """
+    if owned:
+        stored_deals, _excluded = filter_owned(stored_deals, owned)
     preferred = {normalize_genre(genre) for genre in preferred_genres}
     documents = [
         tuple(normalize_genre(genre) for genre in item.genres)
