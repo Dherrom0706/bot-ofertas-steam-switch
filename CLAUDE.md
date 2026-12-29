@@ -36,6 +36,8 @@ La CI ejecuta los tests y después `main.py` como prueba de humo con Python 3.12
 
 El paquete no se instala: `main.py` y cada archivo de tests añaden `src/` a `sys.path` antes de importar `deals_bot`.
 
+En Claude Code, `/estado` resume el proyecto, la rama actual, el trabajo en curso, el último corte y las issues abiertas.
+
 ## Arquitectura
 
 `main.py` conecta todo el flujo: sincronizar Steam → interpretar ofertas → guardar en SQLite → releer → excluir juegos poseídos → puntuar → imprimir.
