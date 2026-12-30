@@ -36,6 +36,10 @@ biblioteca con `GetOwnedGames` y la fusiona con la lista local sin borrar
 entradas manuales (Switch 2). Sin credenciales o sin respuesta de Steam,
 avisa y sigue con la lista local.
 
+Sexto corte (30-12-2026): envío del digest por Telegram con
+`python main.py --enviar` (`src/deals_bot/telegram.py`, sin librerías). Si
+ninguna oferta pasa el filtro, llega un aviso breve.
+
 IsThereAnyDeal ha pausado el registro de nuevas apps y espera reabrirlo en el
 primer trimestre de 2027, así que todavía no hay clave real ni llamadas a la
 API. Cuando se pueda registrar la app, la clave irá en la variable de entorno
@@ -50,6 +54,33 @@ no son ofertas reales.
 python main.py
 ```
 
+## Recibir el digest por Telegram
+
+1. En Telegram, abre un chat con [@BotFather](https://t.me/BotFather), envía
+   `/newbot` y sigue los pasos. Te dará el token del bot.
+2. Guarda el token en el `.env` local, en `TELEGRAM_BOT_TOKEN`.
+3. Abre el chat con tu bot nuevo y envíale cualquier mensaje: un bot no puede
+   escribirte primero.
+4. Abre en el navegador `https://api.telegram.org/bot<TOKEN>/getUpdates`,
+   cambiando `<TOKEN>` por el tuyo. Tu chat ID es el número de
+   `message.chat.id`. Si `result` sale vacío, envía otro mensaje al bot y
+   recarga la página.
+5. Guarda ese número en el `.env`, en `TELEGRAM_CHAT_ID`.
+
+> **Aviso:** esa URL contiene el token, y quien lo tenga controla tu bot. No
+> la pegues nunca en chats, capturas, issues ni logs, y bórrala del historial
+> del navegador al terminar. Si se filtra, genera un token nuevo con `/revoke`
+> en BotFather y actualiza el `.env`.
+
+Después, envía el digest:
+
+```powershell
+python main.py --enviar
+```
+
+Sin `--enviar` solo se muestra en la consola. Si el envío falla, el programa
+muestra el motivo y termina con código 1.
+
 ## Ejecutar las pruebas
 
 ```powershell
@@ -58,5 +89,6 @@ python -m unittest discover -s tests -v
 
 ## Siguiente paso
 
-Preparar la tarea diaria de Windows. Docker vendrá en un corte posterior,
-otro día.
+Excluir y purgar las ofertas caducadas (issue #6) y, cuando reabra el
+registro, conectar IsThereAnyDeal. La tarea diaria de Windows, a las 19:00, se
+activará cuando haya precios reales. Docker vendrá en un corte posterior.

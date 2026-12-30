@@ -1,5 +1,9 @@
-"""Demo con datos de ejemplo: guardar, puntuar y construir el digest."""
+"""Demo con datos de ejemplo: guardar, puntuar y construir el digest.
 
+Con ``--enviar`` manda además el digest por Telegram.
+"""
+
+import argparse
 import json
 import sys
 from pathlib import Path
@@ -9,12 +13,13 @@ sys.path.insert(0, str(ROOT / "src"))
 
 from deals_bot import parse_deals  # noqa: E402
 from deals_bot.config import get_setting  # noqa: E402
+from deals_bot.digest import build_digest  # noqa: E402
 from deals_bot.library import (  # noqa: E402
     filter_owned,
     load_owned_keys,
     preferred_owned_path,
 )
-from deals_bot.scoring import format_scored, score_deals  # noqa: E402
+from deals_bot.scoring import score_deals  # noqa: E402
 from deals_bot.steam import SteamError, fetch_owned_games, sync_owned_games  # noqa: E402
 from deals_bot.storage import (  # noqa: E402
     PREFERRED_GENRES,
@@ -23,6 +28,7 @@ from deals_bot.storage import (  # noqa: E402
     list_deals,
     save_deals,
 )
+from deals_bot.telegram import TelegramError, send_message  # noqa: E402
 
 
 def sync_steam_library() -> None:
@@ -42,7 +48,29 @@ def sync_steam_library() -> None:
     print(f"Biblioteca de Steam sincronizada: {count} juegos.")
 
 
-def main() -> None:
+def send_digest(text: str) -> bool:
+    """Manda el digest por Telegram; si falla, avisa y devuelve False."""
+    env_file = ROOT / ".env"
+    try:
+        send_message(
+            get_setting("TELEGRAM_BOT_TOKEN", env_file),
+            get_setting("TELEGRAM_CHAT_ID", env_file),
+            text,
+        )
+    except TelegramError as error:
+        print(f"Error: {error}", file=sys.stderr)
+        return False
+    print("Digest enviado por Telegram.")
+    return True
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(description="Digest diario de ofertas.")
+    parser.add_argument(
+        "--enviar", action="store_true", help="manda el digest por Telegram"
+    )
+    args = parser.parse_args(argv)
+
     sync_steam_library()
     payload = json.loads(
         (ROOT / "data" / "sample_deals.json").read_text(encoding="utf-8")
@@ -64,14 +92,12 @@ def main() -> None:
     _candidates, excluded = filter_owned(stored, owned)
     digest = score_deals(stored, PREFERRED_GENRES, owned=owned)
 
-    print("Datos de ejemplo (no son precios reales).")
-    print(
-        f"Digest de hoy: {len(digest)} ofertas de {len(stored)} revisadas "
-        f"({len(excluded)} excluidas por ya poseídas)"
-    )
-    for position, entry in enumerate(digest, start=1):
-        print(f"{position}. {format_scored(entry)}")
+    text = build_digest(digest, len(stored), len(excluded), sample=True)
+    print(text)
+    if args.enviar and not send_digest(text):
+        return 1
+    return 0
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())
