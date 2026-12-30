@@ -7,6 +7,7 @@ cuando esté disponible.
 """
 
 from dataclasses import dataclass
+from datetime import datetime, timezone
 from typing import Any
 
 DEALS_URL = "https://api.isthereanydeal.com/deals/v2"
@@ -23,6 +24,7 @@ class Deal:
     currency: str
     cut_percent: int
     history_low_amount: float | None
+    expires_at: datetime | None = None
 
 
 @dataclass(frozen=True)
@@ -61,6 +63,27 @@ def build_deals_request(
     )
 
 
+def to_utc(moment: datetime) -> datetime:
+    """Pasa una fecha a UTC; si llega sin zona horaria, la da por UTC."""
+    if moment.tzinfo is None:
+        return moment.replace(tzinfo=timezone.utc)
+    return moment.astimezone(timezone.utc)
+
+
+def _parse_expiry(value: Any, slug: str) -> datetime | None:
+    """Interpreta la caducidad; None significa que la oferta no la tiene."""
+    if value is None:
+        return None
+    if isinstance(value, str):
+        # Python 3.10 no admite el sufijo Z en fromisoformat.
+        text = value[:-1] + "+00:00" if value.endswith("Z") else value
+        try:
+            return to_utc(datetime.fromisoformat(text))
+        except (ValueError, OverflowError):
+            pass
+    raise ValueError(f"Fecha de caducidad no válida en «{slug}»: {value!r}")
+
+
 def parse_deals(payload: dict[str, Any]) -> list[Deal]:
     """Convierte la respuesta de ofertas en objetos Deal."""
     raw_deals = payload.get("list")
@@ -87,6 +110,7 @@ def parse_deals(payload: dict[str, Any]) -> list[Deal]:
                 history_low_amount=(
                     float(history_low["amount"]) if history_low else None
                 ),
+                expires_at=_parse_expiry(deal.get("expiry"), item["slug"]),
             )
         )
 

@@ -7,11 +7,12 @@ IsThereAnyDeal no los trae: llegarán de otra fuente.
 """
 
 import sqlite3
+from contextlib import nullcontext
 from dataclasses import dataclass
 from datetime import datetime, timezone
 from pathlib import Path
 
-from .itad import Deal
+from .itad import Deal, to_utc
 
 PREFERRED_GENRES = frozenset(
     {
@@ -58,6 +59,7 @@ def init_db(conn: sqlite3.Connection) -> None:
             cut_percent INTEGER NOT NULL,
             history_low_cents INTEGER,
             updated_at TEXT NOT NULL,
+            expires_at TEXT,
             UNIQUE (game_id, shop_name)
         );
 
@@ -68,6 +70,10 @@ def init_db(conn: sqlite3.Connection) -> None:
         );
         """
     )
+    # CREATE TABLE IF NOT EXISTS no añade columnas a una base ya creada.
+    columns = {row["name"] for row in conn.execute("PRAGMA table_info(deals)")}
+    if "expires_at" not in columns:
+        conn.execute("ALTER TABLE deals ADD COLUMN expires_at TEXT")
     conn.commit()
 
 
@@ -75,13 +81,22 @@ def _to_cents(amount: float) -> int:
     return round(amount * 100)
 
 
+def _to_timestamp(moment: datetime) -> str:
+    """Formato único en UTC, para que SQLite compare las fechas como texto."""
+    return to_utc(moment).isoformat(timespec="microseconds")
+
+
 def save_deals(
     conn: sqlite3.Connection,
     deals: list[Deal],
     genres_by_slug: dict[str, list[str]],
+    now: datetime | None = None,
 ) -> None:
-    """Guarda ofertas actualizando las que ya existan, sin duplicar."""
-    now = datetime.now(timezone.utc).isoformat()
+    """Guarda ofertas actualizando las que ya existan, sin duplicar.
+
+    ``now`` marca cuándo se han visto; si falta, se usa la hora actual.
+    """
+    seen_at = _to_timestamp(now or datetime.now(timezone.utc))
     with conn:
         for deal in deals:
             cursor = conn.execute(
@@ -89,8 +104,8 @@ def save_deals(
                 INSERT INTO deals (
                     game_id, slug, title, shop_name, price_cents,
                     regular_cents, currency, cut_percent,
-                    history_low_cents, updated_at
-                ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                    history_low_cents, updated_at, expires_at
+                ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
                 ON CONFLICT (game_id, shop_name) DO UPDATE SET
                     slug = excluded.slug,
                     title = excluded.title,
@@ -99,7 +114,8 @@ def save_deals(
                     currency = excluded.currency,
                     cut_percent = excluded.cut_percent,
                     history_low_cents = excluded.history_low_cents,
-                    updated_at = excluded.updated_at
+                    updated_at = excluded.updated_at,
+                    expires_at = excluded.expires_at
                 RETURNING id
                 """,
                 (
@@ -116,7 +132,12 @@ def save_deals(
                         if deal.history_low_amount is not None
                         else None
                     ),
-                    now,
+                    seen_at,
+                    (
+                        _to_timestamp(deal.expires_at)
+                        if deal.expires_at is not None
+                        else None
+                    ),
                 ),
             )
             deal_id = cursor.fetchone()[0]
@@ -131,6 +152,41 @@ def save_deals(
                 "INSERT INTO deal_genres (deal_id, genre) VALUES (?, ?)",
                 [(deal_id, genre) for genre in sorted(genres)],
             )
+
+
+def purge_stale_deals(conn: sqlite3.Connection, now: datetime) -> int:
+    """Borra las ofertas caducadas o no vistas y devuelve cuántas eran.
+
+    Las caducadas en ``now`` se borran siempre. Las no vistas, solo si en
+    esta sincronización se guardó alguna oferta: así una sincronización vacía
+    conserva las de la última con datos.
+
+    ``now`` debe ser el mismo que recibió ``save_deals``. Si la descarga
+    falla sin guardar nada, las ofertas anteriores quedan protegidas, pero
+    una descarga a medias no se detecta: con varias páginas, hay que guardar
+    todas con el mismo ``now`` y purgar solo si se han descargado todas.
+
+    Si el llamador ya tiene una transacción abierta, no la confirma ni la
+    deshace.
+    """
+    moment = _to_timestamp(now)
+    owns_transaction = not conn.in_transaction
+    with conn if owns_transaction else nullcontext():
+        if owns_transaction:
+            conn.execute("BEGIN IMMEDIATE")
+        # Antes de borrar: las recién guardadas pueden venir ya caducadas.
+        seen_any = conn.execute(
+            "SELECT EXISTS (SELECT 1 FROM deals WHERE updated_at = ?)",
+            (moment,),
+        ).fetchone()[0]
+        purged = conn.execute(
+            "DELETE FROM deals WHERE expires_at <= ?", (moment,)
+        ).rowcount
+        if seen_any:
+            purged += conn.execute(
+                "DELETE FROM deals WHERE updated_at < ?", (moment,)
+            ).rowcount
+    return purged
 
 
 def list_deals(
@@ -177,6 +233,11 @@ def list_deals(
                     history_low_amount=(
                         row["history_low_cents"] / 100
                         if row["history_low_cents"] is not None
+                        else None
+                    ),
+                    expires_at=(
+                        datetime.fromisoformat(row["expires_at"])
+                        if row["expires_at"] is not None
                         else None
                     ),
                 ),
