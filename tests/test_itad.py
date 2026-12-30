@@ -1,6 +1,7 @@
 import json
 import sys
 import unittest
+from datetime import datetime, timezone
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -33,6 +34,49 @@ class ParseDealsTest(unittest.TestCase):
 
     def test_empty_list_is_valid(self) -> None:
         self.assertEqual(parse_deals({"list": []}), [])
+
+
+class ParseExpiryTest(unittest.TestCase):
+    def parse_with(self, **deal_fields):
+        item = {
+            "id": "sample-hades",
+            "slug": "hades",
+            "title": "Hades",
+            "deal": {
+                "shop": {"name": "Steam"},
+                "price": {"amount": 10, "currency": "EUR"},
+                "regular": {"amount": 20, "currency": "EUR"},
+                "cut": 50,
+                **deal_fields,
+            },
+        }
+        return parse_deals({"list": [item]})[0]
+
+    def test_expiry_is_converted_to_utc(self) -> None:
+        expected = datetime(2027, 1, 5, 17, tzinfo=timezone.utc)
+        for value in (
+            "2027-01-05T18:00:00+01:00",
+            "2027-01-05T17:00:00Z",
+            "2027-01-05T17:00:00",
+        ):
+            with self.subTest(value=value):
+                expires_at = self.parse_with(expiry=value).expires_at
+                self.assertEqual(expires_at, expected)
+                self.assertEqual(expires_at.tzinfo, timezone.utc)
+
+    def test_null_or_missing_expiry_is_none(self) -> None:
+        self.assertIsNone(self.parse_with(expiry=None).expires_at)
+        self.assertIsNone(self.parse_with().expires_at)
+
+    def test_invalid_expiry_raises_clear_error(self) -> None:
+        for value in ("", "mañana", "2027-13-01T00:00:00Z", 1798000000):
+            with self.subTest(value=value):
+                with self.assertRaises(ValueError) as caught:
+                    self.parse_with(expiry=value)
+                self.assertIn(
+                    f"caducidad no válida en «hades»: {value!r}",
+                    str(caught.exception),
+                )
 
 
 class BuildDealsRequestTest(unittest.TestCase):

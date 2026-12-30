@@ -6,6 +6,7 @@ Con ``--enviar`` manda además el digest por Telegram.
 import argparse
 import json
 import sys
+from datetime import datetime, timezone
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
@@ -26,6 +27,7 @@ from deals_bot.storage import (  # noqa: E402
     connect,
     init_db,
     list_deals,
+    purge_stale_deals,
     save_deals,
 )
 from deals_bot.telegram import TelegramError, send_message  # noqa: E402
@@ -80,10 +82,13 @@ def main(argv: list[str] | None = None) -> int:
     )
     deals = parse_deals(payload)
 
+    now = datetime.now(timezone.utc)
+
     conn = connect(ROOT / "data" / "deals.db")
     try:
         init_db(conn)
-        save_deals(conn, deals, genres_by_slug)
+        save_deals(conn, deals, genres_by_slug, now=now)
+        purged = purge_stale_deals(conn, now)
         stored = list_deals(conn)
     finally:
         conn.close()
@@ -93,6 +98,7 @@ def main(argv: list[str] | None = None) -> int:
     digest = score_deals(stored, PREFERRED_GENRES, owned=owned)
 
     text = build_digest(digest, len(stored), len(excluded), sample=True)
+    print(f"Ofertas purgadas: {purged}")
     print(text)
     if args.enviar and not send_digest(text):
         return 1

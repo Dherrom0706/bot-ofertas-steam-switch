@@ -4,4 +4,6 @@ __pycache__/
 *.py[cod]
 *.db
 *.sqlite3
-data/owned_games.json
+data/*
+!data/sample_*.json
+desktop.ini

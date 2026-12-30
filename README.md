@@ -16,7 +16,7 @@ ejemplo viven en `data/sample_genres.json`, separados de la respuesta de
 IsThereAnyDeal porque su API no los trae en las ofertas.
 
 La CI de GitHub Actions (`.github/workflows/ci.yml`) ejecuta las pruebas y
-la demo con Python 3.12 y 3.13 en cada push a `main` y en cada pull
+la demo con Python 3.10, 3.12 y 3.13 en cada push a `main` y en cada pull
 request hacia `main`.
 
 Tercer corte (28-12-2026): scoring TF-IDF explicable por géneros
@@ -39,6 +39,11 @@ avisa y sigue con la lista local.
 Sexto corte (30-12-2026): envío del digest por Telegram con
 `python main.py --enviar` (`src/deals_bot/telegram.py`, sin librerías). Si
 ninguna oferta pasa el filtro, llega un aviso breve.
+
+Séptimo corte (30-12-2026): las ofertas caducadas salen de la base de datos y
+del digest. Cada ejecución guarda la caducidad (`expiry`) y purga las ofertas
+caducadas y las que no ha vuelto a ver. Si una sincronización llega vacía, se
+conservan las de la anterior que sigan vigentes.
 
 IsThereAnyDeal ha pausado el registro de nuevas apps y espera reabrirlo en el
 primer trimestre de 2027, así que todavía no hay clave real ni llamadas a la
@@ -89,6 +94,6 @@ python -m unittest discover -s tests -v
 
 ## Siguiente paso
 
-Excluir y purgar las ofertas caducadas (issue #6) y, cuando reabra el
-registro, conectar IsThereAnyDeal. La tarea diaria de Windows, a las 19:00, se
-activará cuando haya precios reales. Docker vendrá en un corte posterior.
+Cuando reabra el registro, conectar IsThereAnyDeal. La tarea diaria de
+Windows, a las 19:00, se activará cuando haya precios reales. Docker vendrá en
+un corte posterior.

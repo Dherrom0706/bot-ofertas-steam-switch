@@ -1,5 +1,6 @@
 import contextlib
 import io
+import json
 import shutil
 import sys
 import tempfile
@@ -50,6 +51,8 @@ class MainTest(unittest.TestCase):
         code, out, _err, send_message = self.run_app()
         self.assertEqual(code, 0)
         self.assertIn("Datos de ejemplo", out)
+        self.assertIn("Ofertas purgadas: 0", out)
+        self.assertIn("Frostpunk", out)
         send_message.assert_not_called()
 
     def test_flag_sends_the_printed_digest(self):
@@ -60,6 +63,23 @@ class MainTest(unittest.TestCase):
         self.assertEqual((token, chat_id), ("123:abc", "456"))
         self.assertIn("Datos de ejemplo", text)
         self.assertIn(text, out)
+
+    def test_expired_deal_is_neither_printed_nor_sent(self):
+        path = app.ROOT / "data" / "sample_deals.json"
+        payload = json.loads(path.read_text(encoding="utf-8"))
+        for item in payload["list"]:
+            if item["slug"] == "frostpunk":
+                item["deal"]["expiry"] = "2000-01-01T00:00:00+00:00"
+        path.write_text(json.dumps(payload), encoding="utf-8")
+
+        code, out, _err, send_message = self.run_app("--enviar")
+
+        self.assertEqual(code, 0)
+        text = send_message.call_args.args[2]
+        self.assertNotIn("Frostpunk", out)
+        self.assertNotIn("Frostpunk", text)
+        self.assertIn("Ofertas purgadas: 1", out)
+        self.assertNotIn("purgadas", text)
 
     def test_send_failure_returns_error_code(self):
         code, _out, err, _send = self.run_app(
